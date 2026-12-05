@@ -1,71 +1,43 @@
-<!-- This is an HTML Document -->
-<!-- DOCTYPE Tells the browser "this is modern HTML5" -->
+---
+// Bring in the layout component. The name we imported as = BaseLayout
 
-<!doctype HTML>
+import BaseLayouts from "../layouts/BaseLayouts.astro";
+---
 
-<!-- <html> wraps the ENTIRE page, lang="en" says the page is in english -->
-<html lang="en">
+<!-- Use the layout like a tage, passing props as attributes.'
+    Everything between the opening and closing tags fills the <slot />
+    No <html>, <head>, header or footer needed anymore the layout supplies them -->
 
-    <!-- <head> = information about the page, nothing here shows on screen -->
-    <head>
-        <!-- charset tells the browser how to turn bytes into letters, UTF 8 Covers every language -->
-        <meta charset="UTF-8"/>
+<BaseLayouts
+    title="About"
+    description="Youngerstudios makes free amapiano sample packs and FL Studio remakes, with breakdowns on YouTube"
+>
+    <!-- <h1> is page's main heading. Use exactly one perpage because google treats them like the page's topic
+    Google treates them like book chapters, h1 > h2 > h3, use css to get smaller text-->
+    <h1>About Youngerstudios</h1>
 
-        <!-- make mobile devices show the page at thier real width, without this they shrink the text to fit everything -->
-        <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        
-        <!-- The text on the browser tab and the blue headline in google results -->
-        <title>About | Youngerstudios</title>
+        <!-- <p> = paragraph. The browser adds space between paragraphs automatically -->
+        <p>
+            Youngerstudios is a YouTube channel for amapiano producers.
+            I remake songs in FL Studio, break down how they're built,
+            and share free sample packs and FLPs.
+        </p>
 
-        <!-- The grey summary under the headline in google. -->
-        <meta name="description" content="Youngerstudios makes free amapiano sample packs and FL Studio remakes, with breakdowns on YouTube"/>
+        <h2>Who's behind it?</h2>
+        <p>
+            <!-- <strong> = Bold (important) -->
+            I'm <strong> Junior</strong>, a producer and computer engineering student from South Africa.
+        </p>
 
-        <!-- Preconnected fonts to save loading time -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet" />
+        <h2>Find me</h2>
+        <!-- <ul> = unorderd bullet list. Each item is an <li> (list item)
+            Use lists for groups of similar things: Google then know "these 3 links belong together" -->
 
-    </head>
-
-    <!-- <body> = everything you actually see on the page. -->
-    <body>
-
-    <!--Semantic tags (header, main, footer) decribe what each sections is. 
-        Google uses these to understand which part is the real content  -->
-        
-        <header>
-            <!-- <a> is an anchor which needs a link and href is where it goes
-                 "/" meands the home page of this site (a relative link) -->
-            <a href="/">Youngerstudios</a>
-        </header>
-
-        <!-- <main> is the uniquie content of this page, Exactly one per page. -->
-        <main>
-            <!-- <h1> is page's main heading. Use exactly one perpage because google treats them like the page's topic
-               Google treates them like book chapters, h1 > h2 > h3, use css to get smaller text-->
-            <h1>About Youngerstudios</h1>
-
-            <!-- <p> = paragraph. The browser adds space between paragraphs automatically -->
-            <p>Youngerstudios is a YouTube channel for amapiano producers.
-                I remake songs in FL Studio, break down how they're built,
-                and share free sample packs and FLPs.
-            </p>
-
-            <h2>Who's behind it?</h2>
-            <p>
-                <!-- <strong> = Bold (important) -->
-                I'm <strong> Junior</strong>, a producer and computer engineering student from South Africa.
-            </p>
-
-            <h2>Find me</h2>
-            <!-- <ul> = unorderd bullet list. Each item is an <li> (list item)
-                Use lists for groups of similar things: Google then know "these 3 links belong together" -->
-
-            <!--target='_blank' opens the link in a NEW tab.
-                rel="noopener noreffer" is security rule
-                noopener: without it the new tab gets a handle back to your tab and could redirect it to a phising page ("tabnabbing") 
-                noreffer: this hides which page the cick came from.
-                NB: Always add both when using target="_blank" to an outside site. -->
+        <!--target='_blank' opens the link in a NEW tab.
+            rel="noopener noreffer" is security rule
+            noopener: without it the new tab gets a handle back to your tab and could redirect it to a phising page ("tabnabbing") 
+            noreffer: this hides which page the cick came from.
+            NB: Always add both when using target="_blank" to an outside site. -->
             <ul>
                 <li>
                     <a href="https://www.youtube.com/@Youngerstudios" target="_blank" rel="noopener noreferrer">YouTube</a>
@@ -77,131 +49,4 @@
                     <a href="https://www.instagram.com/youngerstudiosofficial" target="_blank" rel="noopener noreferrer">Instagram</a>
                 </li>
             </ul>
-        </main>
-
-        <footer>
-         <!-- &copy; is an HTML "entity", a code for a special character, entities start with & and end with ; -->
-          <p>&copy; Youngerstudios</p>
-        </footer>
-    </body>
-
-</html>
-
-<!-- Now we start styling, Astro collects style blocks from anywhere in the file -->
- 
-<!-- is:global = these rules apply to the whole page as normal css, by default Astro scopes styles so they only affect this files elements -->
- <style is:global>
-    /*---------- 1. Brand Variables ----------
-     :root = the <html> element at the top of the tree. Variables defined here are inherited by every element below, so any rule can use them.
-     Names must start with two dashes. */
-    
-    :root{
-        --orange: #EE8816;
-        --green: #55A153;
-        --dark: #141416;
-        --black: #080808;
-        --white: #FFFFFF;
-        --muted: #A8A8B3;   /* soft grey for less important text */
-    }
-
-    /*---------- 2. A sane starting point ----------
-        * = EVERY element. 
-        box-sizing: border-box makes width include border and padding, without it elements start to overflow
-    */
-    *{
-        
-        box-sizing: border-box;
-    }
-
-    body{
-        margin: 0;                                          /* browsers add an 8px gap around the page by default, we remove it*/
-        background: var(--dark);
-        color: var(--white);                                /*text colour, inherited by everything inside <body>*/
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /*Font*/
-        line-height: 1.6;   /*Space between lines = 1.6*font size; much easier to read than the normal 1,2*/
-    }
-
-      /* ---------- 3. Header ---------- */
-  header {
-    /* padding = space INSIDE the element's edge.
-       2 values = top/bottom then left/right. */
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid #2A2A30;   /* thin line separating header from content */
-  }
-
-  /* "header a" = only the tags with <a> tags inside get this header (descendant selector)
-    The links in the <main> are not affected */
-    
-    header a {
-        font-family: "Chewy", cursive; /* Cursive = backup if chewy fails*/
-        font-size: 1.75rem;
-        color: var(--white);
-        text-decoration: none; /* removes the underline*/
-        text-shadow: 2px 2px 0 var(--orange);
-    }
-
-    /* ---------- 4. Main Content ---------- */
-    main{
-        /* Long lines are hard to read so we keep it 65 characters */
-        max-width: 65ch;
-
-        /*margin = space outside the element.
-        "auto" left and right splits the leftover space equally */
-        margin: 0 auto;
-        padding: 2rem 1.5rem;
-    }
-
-    /* Apply the same rule to both selectors h1 & h2*/
-    h1,h2{
-        font-family: "Chewy", cursive;
-        font-weight: normal;
-        line-height: 1.2;
-    }
-
-    h1{
-        font-size: 3rem;
-        margin: 0 0 1rem; 
-        text-shadow: 2px 2px 0 var(--orange);
-    }
-
-    h2{
-        font-size: 1.75rem;
-        margin-top: 2.5rem; /*extra space above each section heading*/
-        color: var(--orange);
-
-    }
-
-    /* ---------- 5. Links ---------- */
-    a{
-        color: var(--orange);
-    }
-
-    /* hover = a "pseudo-class", a STATE, not an element.
-        Applies only when the mouse is over the link. */
-    a:hover{
-        color: var(--green);
-    }
-
-    /* focus-visible = when someone reaches the link with the TAB key.
-       without a visible outline thet can;t tell where they are on the page.*/
-    a:focus-visible{
-        outline: 2px solid var(--green);
-        outline-offset: 3px;
-        outline-style:groove;
-    
-    }
-
-    /* marker = a "pseudo-element", a Part of an element (the bullet dot) */
-    li::marker{
-        color: var(--green);
-    }
-
-    /* ---------- 6. Footer ---------- */
-    footer{
-        text-align: center;
-        color: var(--muted);
-        font-size: 0.875rem;
-        padding: 2rem 1rem;
-
-    }
- </style>
+</BaseLayouts>

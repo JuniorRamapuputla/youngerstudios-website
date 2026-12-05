@@ -1,16 +1,27 @@
 ---
+// Bring in the layout component. The name we imported as = BaseLayout
+
+import BaseLayouts from "../layouts/BaseLayouts.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayouts
+	title="Home"
+	description="Free amapiano sample packs, FL Studio projects (FLPs), production tips and tutorials from Youngerstudios."
+>
+
+	<h1>
+		Youngerstudios - Home of amapiano sounds.
+	</h1>
+
+	<p>
+		Welcome to the home of amapiano sounds.
+		If you're looking for free samples, FL Studio projects (FLPS),
+		production tips and tutorials to <strong>ELEVATE YOUR SOUND </strong> 
+		You've have come to the right place.
+	</p>
+
+	<p>
+		<a href="/about">Read more about Youngerstudios.</a>
+	</p>
+
+</BaseLayouts>

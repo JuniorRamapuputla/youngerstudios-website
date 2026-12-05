@@ -1,43 +1,100 @@
-# Astro Starter Kit: Minimal
+# Youngerstudios Website
 
-```sh
-npm create astro@latest -- --template minimal
-```
+## About This Project
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+This is a student web project for **Youngerstudios**, a South African amapiano music channel.
 
-## 🚀 Project Structure
+The site shares:
 
-Inside of your Astro project, you'll see the following folders and files:
+- Free sample packs
+- FL Studio projects
+- Song remake tutorials
+- Production tips
+- YouTube, TikTok, and Instagram links
+
+This project shows how I turn a real idea into a simple, usable website.
+
+**Type:** Personal student project for my YouTube Channel
+
+**Developer:** Junior Ramapuputla
+
+## Tools Used
+
+- Astro
+- HTML
+- CSS
+- TypeScript
+- npm
+
+## What I Learned
+
+- Creating routes in Astro
+- Using shared layouts
+- Passing data between components
+- Writing clear HTML
+- Styling with CSS variables
+- Building accessible links
+- Adding basic page SEO
+- Using Git and GitHub
+
+## Pages
+
+| Page | Purpose |
+| --- | --- |
+| `/` | Introduces Youngerstudios |
+| `/about` | Shows the creator and social links |
+
+## Project Files
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── layouts/
+│   └── BaseLayouts.astro
+├── pages/
+│   ├── index.astro
+│   └── about.astro
+└── styles/
+    └── global.css
+
+public/
+astro.config.mjs
+tsconfig.json
+package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Run Locally
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+You need Node.js 22.23.4 or newer and npm.
 
-Any static assets, like images, can be placed in the `public/` directory.
+```bash
+npm install
+npm run dev
+```
 
-## 🧞 Commands
+Astro will show the local website address, usually `http://localhost:4321/`.
 
-All commands are run from the root of the project, from a terminal:
+## Build
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```bash
+npm run build
+npm run preview
+```
 
-## 👀 Want to learn more?
+The built site is saved in `dist/`.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Future Plans
+
+- Add sample downloads
+- Add an FLP library
+- Add YouTube videos
+- Improve mobile design
+- Add tests
+- Add deployment settings
+
+## About Me
+
+I am Junior Ramapuputla, a computer engineering student and music producer from South Africa.
+
+- [YouTube](https://www.youtube.com/@Youngerstudios)
+- [TikTok](https://www.tiktok.com/@becomingyounger)
+- [Instagram](https://www.instagram.com/youngerstudiosofficial)
