@@ -14,8 +14,10 @@ pnpm-debug.log*
 
 
 # environment variables
-.env
-.env.production
+# any environment/secret file (.env, .env.local, .env.production...)
+.env*
+# ...except the example file, which only shows variable NAMES, never values
+!.env.example
 
 # macOS-specific files
 .DS_Store
