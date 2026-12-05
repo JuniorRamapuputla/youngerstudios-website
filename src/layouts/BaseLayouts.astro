@@ -1,0 +1,62 @@
+---
+// ---------- FRONTMATTER: runs at BUILD time, not in the browser ------------
+
+// import = pull in another file 
+// Importing a .css file here makes Astro add it to EVERY page that uses this layout.
+// "../" = go up one folder (from layouts/ to src/) then into styles/.
+
+import "../styles/global.css"
+
+// Props = the arguments this component accepts
+// This is TypeScript: like declaring parameter types
+// If a page formats to pass a title, VS Code underlines it in red
+
+interface Props{
+    title: string;
+    description: string;
+}
+
+// Astro.pops holds whatever the page passed in.
+// {title, description} = "destructuring": pull these two values out into
+// thier own variable. Same as: const title = Astro.props.title; etc.
+const {title, description} = Astro.props
+---
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!--{ } inserts a value from frontmatter
+        `${title} | Youngerstudios` is a javascript "Template String" (backticks),
+        which glues text and variables together  -->
+        <title>
+            {`${title} | Youngerstudios`}
+        </title>
+
+        <meta name="description" content={description} />
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet" />
+    </head>
+
+    <body>
+        <header>
+            <a href="/">Youngerstudios</a>
+        </header>
+        
+        <main>
+            <!-- <slot /> = "the page's own content goes Here"
+            whatever a page put between <BaseLayout> and </BaseLayout>
+            gets inserted at this exact spot-->
+
+            <slot />
+        </main>
+        
+        <footer>
+        <p>&copy; Youngerstudios</p>
+        </footer>
+
+    </body>
+</html>
