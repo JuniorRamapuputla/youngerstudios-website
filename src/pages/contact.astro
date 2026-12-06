@@ -1,0 +1,115 @@
+---
+import BaseLayouts from "../layouts/BaseLayouts.astro";
+---
+
+<BaseLayouts
+  title="Contact"
+  description="Get in touch with Youngerstudios for collabs, business enquiries, pack requests or questions about downloads."
+>
+  <h1>Contact</h1>
+  <p class="intro">
+    Got a question about a pack, a song you want remade, or a business idea?
+    Here's how to reach me.
+  </p>
+
+  <h2>Business & collabs</h2>
+  <address class="contact">
+    <p>
+      Email: <a href="mailto:jxnr21@gmail.com?subject=Youngerstudios%20enquiry"> 
+        jxnr21@gmail.com
+      </a>
+    </p>
+  </address>
+
+  <h2>Pack requests & questions</h2>
+  <p>
+    The fastest way is to comment on the latest YouTube video or join the
+    WhatsApp community. I read everything there.
+  </p>
+
+  <ul class="links">
+    <li>
+      <a
+        href="https://www.youtube.com/@Youngerstudios"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        YouTube
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="https://chat.whatsapp.com/D4de9vUQ9fl3c1p8CgMFJF"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp community
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="https://whatsapp.com/channel/0029VaCyzpJK0IBpcCcQjk2K"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp channel
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="https://www.instagram.com/youngerstudiosofficial"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram
+      </a>
+    </li>
+  </ul>
+
+  <p class="note">
+    Please don't send download requests by email. All packs are on the
+    <a href="/packs">Packs</a> page.
+  </p>
+</BaseLayouts>
+
+<style>
+  .intro {
+    color: var(--muted);
+  }
+
+  .contact {
+    font-style: normal;
+    font-size: 1.1rem;
+  }
+
+  .links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .links a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid #2a2a30;
+    color: var(--white);
+    border-radius: 999px;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+  }
+
+  .note{
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+  }
+</style>
