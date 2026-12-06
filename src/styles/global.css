@@ -29,24 +29,7 @@
     }
 
       /* ---------- 3. Header ---------- */
-  header {
-    /* padding = space INSIDE the element's edge.
-       2 values = top/bottom then left/right. */
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid #2A2A30;   /* thin line separating header from content */
-  }
-
-  /* "header a" = only the tags with <a> tags inside get this header (descendant selector)
-    The links in the <main> are not affected */
-    
-    header a {
-        font-family: "Chewy", cursive; /* Cursive = backup if chewy fails*/
-        font-size: 1.75rem;
-        color: var(--white);
-        text-decoration: none; /* removes the underline*/
-        text-shadow: 2px 2px 0 var(--orange);
-    }
-
+    /*Replaced by layouts*/
     /* ---------- 4. Main Content ---------- */
     main{
         /* Long lines are hard to read so we keep it 65 characters */

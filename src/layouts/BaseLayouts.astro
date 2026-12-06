@@ -6,6 +6,7 @@
 // "../" = go up one folder (from layouts/ to src/) then into styles/.
 
 import "../styles/global.css"
+import  Header  from "../components/Header.astro";
 
 // Props = the arguments this component accepts
 // This is TypeScript: like declaring parameter types
@@ -42,9 +43,7 @@ const {title, description} = Astro.props
     </head>
 
     <body>
-        <header>
-            <a href="/">Youngerstudios</a>
-        </header>
+        <Header />
         
         <main>
             <!-- <slot /> = "the page's own content goes Here"
