@@ -1,0 +1,38 @@
+# Apply the headers below to every page (/* = all paths)
+/*
+  # HSTS: "only ever talk to this site over HTTPS". Stops attackers downgrading a
+  # visitor to unencrypted HTTP on public Wi-Fi (a man-in-the-middle attack).
+  # max-age = how long the browser remembers, in seconds. 86400 = 1 day.
+  # Start short: if HTTPS ever broke, visitors would be locked out for the whole max-age.
+  Strict-Transport-Security: max-age=86400
+
+  # Don't "guess" file types. Without it, a browser might treat an uploaded
+  # text file as JavaScript and run it (MIME sniffing attacks).
+  X-Content-Type-Options: nosniff
+
+  # Nobody may show your site inside an <iframe> on THEIR site. Blocks "clickjacking":
+  # an invisible copy of your page over a fake button, tricking people into clicking.
+  X-Frame-Options: DENY
+
+  # When someone clicks a link to another site, only send your domain name,
+  # not the full page address (hides which page they came from).
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # Switch off powerful browser features the site never uses. If an attacker
+  # ever injected code, it still couldn't access the camera, mic or location.
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+  # CSP (Content Security Policy) = an ALLOW-LIST of where the page may load things from.
+  # Anything not on the list is blocked, which stops most injected-script (XSS) attacks.
+  # "Report-Only" = don't block yet, just REPORT violations in the browser console.
+  # We test first so we don't accidentally break YouTube or the font.
+  #   default-src 'self'                    = by default, only our own site
+  #   style-src  ... fonts.googleapis.com   = our CSS + Google's font CSS
+  #              'unsafe-inline'            = Astro sometimes puts small CSS straight in the page
+  #   font-src   fonts.gstatic.com          = the actual Chewy font file
+  #   img-src    'self' data: i.ytimg.com   = our images + YouTube thumbnails
+  #   frame-src  youtube-nocookie.com       = the ONLY site allowed in our iframes
+  #   object-src 'none'                     = no old Flash/plugins, ever
+  #   base-uri 'self'                       = attackers can't change where relative links point
+  #   frame-ancestors 'none'                = the modern version of X-Frame-Options
+  Content-Security-Policy-Report-Only: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'

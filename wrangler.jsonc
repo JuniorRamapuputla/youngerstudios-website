@@ -10,5 +10,12 @@
   // No "main" field = no server code, just files.
   "assets": {
     "directory": "./dist"
-  }
+  },
+
+  // Keep the free *.workers.dev address on (switch to false once the real domain works,
+  // so the site only lives at one address – better for Google)
+  "workers_dev": true,
+
+  // Give non-main branches their own test URL
+  "preview_urls": true
 }
