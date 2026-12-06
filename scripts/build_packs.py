@@ -178,7 +178,7 @@ def main():
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)       # create src/data/ if needed
     # ensure_ascii=False keeps characters like é readable instead of \u00e9
-    OUTPUT.write_text(json.dumps(packs, indent=2, ensure_ascii=False), encoding="utf-8")
+    OUTPUT.write_text(json.dumps(packs, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
 
     for p in packs:
         print(f"✅ {p['title']}: {p['totalFiles']} files, {p['sizeMB']} MB")
