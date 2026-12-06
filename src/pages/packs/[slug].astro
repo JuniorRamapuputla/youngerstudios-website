@@ -1,0 +1,164 @@
+---
+// Two folders deep now, so "../../" to get back to root(src)
+
+import Baselayouts from "../../layouts/BaseLayouts.astro";
+
+//importing a .json file gives you its own contents as normal JS arraay. 
+// No parsing is needed.
+import packs from "../../data/packs.json";
+
+// Typescript: "a Pack is whatever one item in packs/json looks like"
+// typeof packs = the type of the whole array;
+// [number] = the type of one element
+type Pack = (typeof packs)[number];
+
+//Astro calls this once at build to ask "which pages should [slug] become?"
+// We return one object per pack:
+//  params.slug = fills the [slug] part of the URL.
+//  props = data handeed to that page (like props to a component)
+// getStaticPaths() tells astro which pages to build, one per pack
+// .maps() loops over a list and turns each item into HTML
+export function getStaticPaths(){
+    return packs.map((pack) => ({
+        params: { slug: pack.slug },
+        props: { pack },
+    }));
+}
+
+interface Props{
+    pack: Pack;
+}
+
+//Each generated page recieves ITS pack here
+const { pack } = Astro.props;;
+
+//Change the date to south african date style (en-ZA)
+const released = new Date(pack.released).toLocaleDateString("en-ZA", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+});
+
+//The youtube link: "https://youtu.be/fn15zQClh1I", split at "/" take the last piece
+// If there's no youtube link, use an empty string, empty = false in JS
+const videoId = pack.youtube ? pack.youtube.split("/").pop() : "";
+---
+
+<!-- Props can be expressions too: {...} builds the title from the pack's data -->
+<Baselayouts
+title={`${pack.title} by ${pack.artist}`}
+description={`Free ${pack.type.toLowerCase()} inspired by ${pack.artist}: ${pack.totalFiles} files, ${pack.bpm} BPM. Download from Youngerstudios`}
+>
+
+<a href="/packs" class="back">← All packs</a>
+
+<p class = "type">{pack.type === "FLP" ? "FL STUDIO PROJECT" : pack.type}</p>
+<h1>{pack.title}</h1>
+<p class ="meta">{pack.artist} · {pack.bpm} BPM · {released}</p>
+
+<!--CONDITIONAL: only show the video if there's an ID 
+    () lets html span over mutliple lines-->
+<!-- <iframe> = a window showing anther website inside ours
+    youtube-noocookie.com = Youtube's privacy mode: no tracking cookies untill visitor plays
+    loading ="lazy" = only load the video when it scrolls into view (faster page)
+    title = read out by screen readers, iframe also needs one -->
+{videoId && (
+    <div class="video">
+        <iframe
+            src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+            title={`${pack.title} breakdown video`}
+            loading="lazy"
+            allowfullscreen
+        >
+        </iframe>
+    </div>
+)}
+
+<h2> What's inside</h2>
+<ul>
+    <!-- LOOP: for each item in contents, output one <li> -->
+    {pack.contents.map((item) =>(
+        <li>
+            {item.files} {item.name}
+            
+            {item.subfolders.length > 0 && <span> ({item.subfolders.join(", ")})</span>}
+            
+        </li>
+    ))}
+</ul>
+<p class ="meta">{pack.totalFiles} files · {pack.sizeMB} MB</p>
+
+<!-- IF/ELSE: a real button on when the drive link is avaible, otherwise a place holder -->
+ {pack.drive ? (
+    <a href={pack.drive} class = "download" target="_blank" rel="noopener noreferrer">Free download</a>
+ ):(
+    <p class="soon"> Download link coming soon</p>
+)}
+
+<!-- Remakes get a credit note (no ads on these pages) -->
+ {!pack.original && (
+    <p class="note"> This is a remake for learning purposes. The original song belongs to {pack.artist}.</p>
+ )}
+
+</Baselayouts>
+
+<!--SCOPED style: these classes only affect THIS page
+    Another page can also have a .meta class without clashing
+    .back = class back etc-->
+<style>
+    .back{ 
+        font-size: 0.9rem; 
+    }
+
+    .type{
+        color: var(--green);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin: 1.5rem 0 0;
+    }
+
+    .meta{
+        color: var(--muted);
+    }
+
+    .video{
+        aspect-ratio: 16/9;     /* keeps the box video at any screen width */
+        margin: 1.5rem 0 0;
+    }
+
+    .video iframe{
+        width: 100%;
+        height: 100%;       /*Fill the 16/9 box */
+        border: 0;          /* iframes get grey border by default*/
+        border-radius: 12px;
+    }
+
+    .download{
+        display: inline-block;
+        background: var(--orange);
+        color: var(--black);
+        font-weight: 700;
+        text-decoration: none;
+        padding: 0.8rem 1.6rem ;
+        border-radius: 999px;       /* Huge radius = fully rounded pill like button */
+    }
+
+    .download:hover{
+        background: var(--green);
+    }
+
+    .soon{
+        display: inline-block;
+        border: 1px dashed var(--muted);
+        border-radius: 999px;
+        padding: 0.8rem 1.6rem;
+        color: var(--muted)
+    }
+
+    .note{
+        font-size: 0.875rem;
+        color: var(--muted);
+        margin-top: 2rem;
+    }
+</style>
