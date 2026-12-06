@@ -1,0 +1,89 @@
+[
+  {
+    "slug": "gone-kanje-flp",
+    "title": "Gone Kanje FLP",
+    "artist": "Scotts Maphuma",
+    "type": "FLP",
+    "released": "2026-12-07",
+    "bpm": 113,
+    "original": false,
+    "youtube": "https://youtu.be/fn15zQClh1I",
+    "drive": "",
+    "contents": [
+      {
+        "name": "FL Studio project",
+        "files": 1,
+        "subfolders": []
+      },
+      {
+        "name": "MP3",
+        "files": 1,
+        "subfolders": []
+      },
+      {
+        "name": "WAV",
+        "files": 21,
+        "subfolders": []
+      }
+    ],
+    "totalFiles": 23,
+    "sizeMB": 104.9
+  },
+  {
+    "slug": "lets-go-brother-sample-pack",
+    "title": "Lets Go Brother Sample Pack",
+    "artist": "Skroef28",
+    "type": "Sample Pack",
+    "released": "2026-12-07",
+    "bpm": 113,
+    "original": true,
+    "youtube": "",
+    "drive": "",
+    "contents": [
+      {
+        "name": "Drum Loops",
+        "files": 5,
+        "subfolders": []
+      },
+      {
+        "name": "Drums",
+        "files": 12,
+        "subfolders": []
+      },
+      {
+        "name": "FX",
+        "files": 12,
+        "subfolders": []
+      },
+      {
+        "name": "MIDI",
+        "files": 49,
+        "subfolders": [
+          "Bass",
+          "Chords",
+          "Drums",
+          "Freestyles",
+          "Leads"
+        ]
+      },
+      {
+        "name": "Presets",
+        "files": 43,
+        "subfolders": [
+          "Bass",
+          "Lead",
+          "Pad",
+          "Piano",
+          "Strings"
+        ]
+      },
+      {
+        "name": "Projects",
+        "files": 4,
+        "subfolders": []
+      }
+    ],
+    "totalFiles": 125,
+    "sizeMB": 91.6
+  }
+]
