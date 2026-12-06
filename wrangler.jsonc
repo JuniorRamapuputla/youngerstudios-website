@@ -1,0 +1,14 @@
+{
+  // Your project's name on Cloudflare (becomes youngerstudios.<you>.workers.dev)
+  "name": "youngerstudios",
+
+  // Locks which version of Cloudflare's runtime behaviour you get,
+  // so a future Cloudflare update can't suddenly change how your site works.
+  "compatibility_date": "2026-12-06",
+
+  // Serve the files Astro builds into dist/ as a static website.
+  // No "main" field = no server code, just files.
+  "assets": {
+    "directory": "./dist"
+  }
+}
