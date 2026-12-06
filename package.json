@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "packs": "python scripts/build_packs.py C:/Dev/packs"
   },
   "dependencies": {
     "astro": "^7.4.14"
