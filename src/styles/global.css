@@ -41,6 +41,10 @@
         padding: 2rem 1.5rem;
     }
 
+    main.wide{
+        max-width : 1100px;
+    }
+
     /* Apply the same rule to both selectors h1 & h2*/
     h1,h2{
         font-family: "Chewy", cursive;

@@ -8,6 +8,7 @@
 import "../styles/global.css"
 import  Header  from "../components/Header.astro";
 
+
 // Props = the arguments this component accepts
 // This is TypeScript: like declaring parameter types
 // If a page formats to pass a title, VS Code underlines it in red
@@ -15,12 +16,13 @@ import  Header  from "../components/Header.astro";
 interface Props{
     title: string;
     description: string;
+    wide? : boolean;    // This is an option prop
 }
 
 // Astro.pops holds whatever the page passed in.
-// {title, description} = "destructuring": pull these two values out into
+// {title, description, wide} = "destructuring": pull these two values out into
 // thier own variable. Same as: const title = Astro.props.title; etc.
-const {title, description} = Astro.props
+const {title, description, wide} = Astro.props
 ---
 <!doctype html>
 <html lang="en">
@@ -45,7 +47,8 @@ const {title, description} = Astro.props
     <body>
         <Header />
         
-        <main>
+        <!-- Give main a class only when its wide -->
+        <main class={wide ? "wide": undefined}>
             <!-- <slot /> = "the page's own content goes Here"
             whatever a page put between <BaseLayout> and </BaseLayout>
             gets inserted at this exact spot-->
