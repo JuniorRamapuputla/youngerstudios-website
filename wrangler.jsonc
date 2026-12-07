@@ -17,5 +17,5 @@
   "workers_dev": true,
 
   // Give non-main branches their own test URL
-  "preview_urls": true
+  "preview_urls": false
 }

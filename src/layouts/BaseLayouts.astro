@@ -7,6 +7,7 @@
 
 import "../styles/global.css"
 import  Header  from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 
 
 // Props = the arguments this component accepts
@@ -55,10 +56,8 @@ const {title, description, wide} = Astro.props
 
             <slot />
         </main>
-        
-        <footer>
-        <p>&copy; Youngerstudios · <a href="/privacy">Privacy Policy</a></p>
-        </footer>
+
+        <Footer />
 
     </body>
 </html>

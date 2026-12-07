@@ -29,7 +29,7 @@
     }
 
       /* ---------- 3. Header ---------- */
-    /*Replaced by layouts*/
+     /*Header has its own dedicated style in /components/Header.astro*/
     /* ---------- 4. Main Content ---------- */
     main{
         /* Long lines are hard to read so we keep it 65 characters */
@@ -91,10 +91,4 @@
     }
 
     /* ---------- 6. Footer ---------- */
-    footer{
-        text-align: center;
-        color: var(--muted);
-        font-size: 0.875rem;
-        padding: 2rem 1rem;
-
-    }
+    /*Footer has its own dedicated style in /components/Footer.astro*/

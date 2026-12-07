@@ -1,0 +1,90 @@
+---
+//Arrat of social links
+const socials=[
+    {href:"https://www.youtube.com/@Youngerstudios", label:"YouTube"},
+    {href:"https://www.instagram.com/youngerstudiosofficial", label:"Instagram"},
+    {href:"https://whatsapp.com/channel/0029VaCyzpJK0IBpcCcQjk2K", label:"WhatsApp Channel"},
+    {href:"https://chat.whatsapp.com/D4de9vUQ9fl3c1p8CgMFJF", label:"WhatsApp Community"}
+]
+
+//Array of pages
+const pages=[
+    {href:"/contact", label:"Contact"},
+    {href:"/privacy", label:"Privacy Policy"}
+]
+
+//Get the current year updates automatically
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+    <nav aria-label="Social">
+        <ul class="socials">
+            {socials.map((social) =>(
+                <li>
+                    <!-- socail links get target and rel becuase they are links to other sites/apps-->
+                    <a href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a>
+                </li>
+            ))}
+            
+        </ul>
+    </nav>
+
+    <nav aria-label="Footer">
+        <ul class="footer-links">
+            {pages.map((page)=>(
+                <li>
+                    <!-- local links don't get target and rel becuase they are links within this site -->
+                    <a href={page.href}>{page.label}</a>
+                </li>
+            ))}
+
+        </ul>
+    </nav>
+
+    <p class="copy">&copy; {year} Youngerstudios · Free amapiano sounds and FLPs.</p>
+
+</footer>
+
+<style>
+    .site-footer{
+        border-top: 1px solid #2a2a30;
+        margin-top: 3rem;
+        padding: 2rem 1.5rem;
+        text-align: center;
+    }
+
+    ul{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1rem;
+    }
+
+    .socials a{
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .socials a:hover{
+        color: var(--orange);
+    }
+
+    .footer-links a{
+        color: var(--muted);
+        font-size: 0.9rem;
+    }
+
+    .footer-links a:hover{
+        color: var(--orange);
+    }
+
+    .copy{
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin: 0;
+    }
+</style>
