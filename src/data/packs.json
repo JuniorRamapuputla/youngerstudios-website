@@ -1,5 +1,140 @@
 [
   {
+    "slug": "bujwa-stena-flp",
+    "title": "Bujwa Stena FLP",
+    "artist": "Nandipha808",
+    "type": "FLP",
+    "released": "2026-12-07",
+    "bpm": 113,
+    "original": false,
+    "youtube": "",
+    "drive": "",
+    "contents": [
+      {
+        "name": "FL Studio project",
+        "files": 1,
+        "subfolders": []
+      },
+      {
+        "name": "WAV",
+        "files": 41,
+        "subfolders": []
+      }
+    ],
+    "totalFiles": 42,
+    "sizeMB": 24.5
+  },
+  {
+    "slug": "energy-sample-pack",
+    "title": "Energy Sample Pack",
+    "artist": "Nandipha808",
+    "type": "Sample Pack",
+    "released": "2026-12-07",
+    "bpm": 113,
+    "original": true,
+    "youtube": "",
+    "drive": "",
+    "contents": [
+      {
+        "name": "808",
+        "files": 8,
+        "subfolders": []
+      },
+      {
+        "name": "Drum Loops",
+        "files": 9,
+        "subfolders": []
+      },
+      {
+        "name": "Drums",
+        "files": 37,
+        "subfolders": [
+          "Cymbal",
+          "Perc",
+          "Shaker",
+          "Snare"
+        ]
+      },
+      {
+        "name": "FX",
+        "files": 11,
+        "subfolders": []
+      },
+      {
+        "name": "MIDI",
+        "files": 139,
+        "subfolders": [
+          "Midi Pack 1",
+          "Midi Pack 2",
+          "Midi Pack 3",
+          "Midi Pack 4",
+          "Midi Pack 5"
+        ]
+      },
+      {
+        "name": "One Shots",
+        "files": 63,
+        "subfolders": [
+          "[YNG[ Bass",
+          "Instruments",
+          "Logdrum"
+        ]
+      },
+      {
+        "name": "Presets",
+        "files": 7,
+        "subfolders": []
+      },
+      {
+        "name": "Projects",
+        "files": 4,
+        "subfolders": []
+      },
+      {
+        "name": "Vocals",
+        "files": 14,
+        "subfolders": []
+      },
+      {
+        "name": "Vox",
+        "files": 30,
+        "subfolders": []
+      }
+    ],
+    "totalFiles": 322,
+    "sizeMB": 270.9
+  },
+  {
+    "slug": "hector-crime-flp",
+    "title": "Hector Crime FLP",
+    "artist": "Nandipha808",
+    "type": "FLP",
+    "released": "2026-12-07",
+    "bpm": 113,
+    "original": false,
+    "youtube": "",
+    "drive": "",
+    "contents": [
+      {
+        "name": "FL Studio project",
+        "files": 1,
+        "subfolders": []
+      },
+      {
+        "name": "WAV",
+        "files": 9,
+        "subfolders": []
+      },
+      {
+        "name": "WV",
+        "files": 1,
+        "subfolders": []
+      }
+    ],
+    "totalFiles": 11,
+    "sizeMB": 7.0
+  },
+  {
     "slug": "gone-kanje-flp",
     "title": "Gone Kanje FLP",
     "artist": "Scotts Maphuma",
@@ -85,5 +220,55 @@
     ],
     "totalFiles": 125,
     "sizeMB": 91.6
+  },
+  {
+    "slug": "various-vocals",
+    "title": "Various Vocals",
+    "artist": "Various artists",
+    "type": "Vocal Pack",
+    "released": "2026-12-07",
+    "bpm": 112,
+    "original": false,
+    "youtube": "",
+    "drive": "",
+    "contents": [
+      {
+        "name": "Vocals",
+        "files": 34,
+        "subfolders": []
+      },
+      {
+        "name": "Vox",
+        "files": 15,
+        "subfolders": []
+      }
+    ],
+    "totalFiles": 49,
+    "sizeMB": 163.7
+  },
+  {
+    "slug": "zama-zama-flp",
+    "title": "Zama Zama FLP",
+    "artist": "Vigro Deep",
+    "type": "FLP",
+    "released": "2026-12-07",
+    "bpm": 113,
+    "original": false,
+    "youtube": "",
+    "drive": "",
+    "contents": [
+      {
+        "name": "FL Studio project",
+        "files": 1,
+        "subfolders": []
+      },
+      {
+        "name": "WAV",
+        "files": 25,
+        "subfolders": []
+      }
+    ],
+    "totalFiles": 26,
+    "sizeMB": 38.6
   }
 ]
