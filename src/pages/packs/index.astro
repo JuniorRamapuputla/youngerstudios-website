@@ -16,9 +16,43 @@ import packs from "../../data/packs.json";
     inside and download it.
   </p>
 
+  <div class="filters">
+    <!-- type = "search" gives a phone keyboard with a search key + a clear x -->
+    <input
+      type="search"
+      id="pack-search"
+      placeholder="Search packs or artists..."
+      aria-label="Search packs"
+    />
+
+    <!-- role="group" + label: screen readers annouce these as one set -->
+    <div class="type-buttons" role="group" aria-label="Filter by type">
+      <!-- aria-pressed = toogle state (on/off), for screen readers AND our CSS -->
+      <button type="button" data-filter="all" aria-pressed="true">
+        All
+      </button>
+      <button type="button" data-filter="Sample Pack" aria-pressed="false">
+        Sample Packs
+      </button>
+      <button type="button" data-filter="FLP" aria-pressed="false">
+        FLPs
+      </button>
+      <button type="button" data-filter="Vocal Pack" aria-pressed="false">
+        Vocal Packs
+      </button>
+    </div>
+  </div>
+
+  <!-- aria-live: screen readers read it out whenever text changes -->
+  <p id="pack-count" class="count" aria-live="polite"></p>
+
   <ul class="pack-list">
     {packs.map((pack) => (
-      <li class="pack-card">
+      <li
+        class="pack-card"
+        data-type={pack.type}
+        data-search={`${pack.title} ${pack.artist}`.toLowerCase()}
+      >
         <p class="type">
           {pack.type === "FLP" ? "FL Studio Project" : pack.type}
         </p>
@@ -35,13 +69,17 @@ import packs from "../../data/packs.json";
       </li>
     ))}
   </ul>
+
+  <p id="no-results" class="count" hidden>
+    No packs match that search.
+  </p>
 </BaseLayouts>
 
 <style>
   .intro {
     color: var(--muted);
     max-width: 65ch;
-  }   
+  }
 
   .pack-list {
     list-style: none;
@@ -86,4 +124,108 @@ import packs from "../../data/packs.json";
     font-size: 0.9rem;
     margin: 0;
   }
+
+  .filters{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  #pack-search{
+    flex: 1 1 220px;
+    padding: 0.6rem 1rem;
+    border: 1px solid #2a2a30;
+    border-radius: 999px;        /*Large radius = pill like*/
+    background: #1c1c20;
+    color: var(--white);
+    font: inherit;              /* Form elements do not inherit by defualt */
+  }
+
+  .type-buttons{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  button{
+    font: inherit;
+    padding: 0.5rem 1rem;
+    border: 1px solid #2a2a30;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+    
+  }
+  button:hover{
+    border-color: var(--orange)
+    }
+
+  button[aria-pressed="true"]{
+    background: var(--orange);
+    border: 1px solid var(--orange);
+    color: var(--black);
+  }
+
+  .count{
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
 </style>
+
+<script>
+  //RUN TIME: this runs in the vistor's browser after the page loads.
+
+  //querySelector = find ONE element.
+  // <Type> = TypeScript telling vs code what kind of element it is, for auto complete
+
+  const search = document.querySelector<HTMLInputElement>("#pack-search");
+  const count = document.querySelector("#pack-count");
+  const empty = document.querySelector<HTMLParagraphElement>("#no-results");
+
+  //querySelectorAll - find all matches(a list)
+  const buttons =
+    document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const cards = document.querySelectorAll<HTMLLIElement>(".pack-card");
+
+  // "let" because const never changes
+  let activeType = "all";
+
+  function applyFilters() {
+    // ?. = "only if it exists" ?? = "otherwise use this"
+    const query = search?.value.trim().toLowerCase() ?? "";
+    let visible = 0;
+
+    cards.forEach((card) => {
+      //card.dataset.type reads data-type="..." frm the html
+      const matchesType =
+        activeType === "all" || card.dataset.type === activeType;
+      const matchesText = (card.dataset.search ?? "").includes(query);
+      const show = matchesType && matchesText;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+
+    if (count)
+      count.textContent = `Showing ${visible} of ${cards.length} packs`;
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  //Events: when X happens, run this function"
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeType = button.dataset.filter ?? "all";
+      //only the clicked button is pressdd
+      buttons.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === button))
+      );
+      applyFilters();
+    });
+  });
+
+  //"input fired on every keystroke"
+  search?.addEventListener("input", applyFilters);
+  applyFilters();
+</script>
