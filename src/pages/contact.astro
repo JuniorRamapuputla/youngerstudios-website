@@ -15,9 +15,8 @@ import BaseLayouts from "../layouts/BaseLayouts.astro";
   <h2>Business & collabs</h2>
   <address class="contact">
     <p>
-      Email: <a href="mailto:jxnr21@gmail.com?subject=Youngerstudios%20enquiry"> 
-        jxnr21@gmail.com
-      </a>
+      Email:
+      <a href="mailto:jxnr21@gmail.com?subject=Youngerstudios%20enquiry">jxnr21@gmail.com</a>
     </p>
   </address>
 
@@ -100,11 +99,13 @@ import BaseLayouts from "../layouts/BaseLayouts.astro";
     color: var(--white);
     border-radius: 999px;
     text-decoration: none;
+    transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
   .links a:hover {
     border-color: var(--orange);
     color: var(--orange);
+    transform: translateY(-2px);
   }
 
   .note{

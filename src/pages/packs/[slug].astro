@@ -142,10 +142,13 @@ description={`Free ${pack.type.toLowerCase()} inspired by ${pack.artist}: ${pack
         text-decoration: none;
         padding: 0.8rem 1.6rem ;
         border-radius: 999px;       /* Huge radius = fully rounded pill like button */
+        transition: transform 0.2s ease;
     }
 
     .download:hover{
         background: var(--green);
+        transform: translateY(-2px);
+        
     }
 
     .soon{

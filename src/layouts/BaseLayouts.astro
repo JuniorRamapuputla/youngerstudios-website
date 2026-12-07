@@ -43,6 +43,20 @@ const {title, description, wide} = Astro.props
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet" />
+    
+        <!-- tab icon + iPhone home-screen icon -->
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#141416" />
+
+<!-- Open Graph = what WhatsApp/Facebook/X show when someone shares a link -->
+<meta property="og:title" content={`${title} | Youngerstudios`} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+<meta property="og:image" content={new URL("/og-image.jpg", Astro.site).href} />
+<meta name="twitter:card" content="summary_large_image" />
+    
     </head>
 
     <body>

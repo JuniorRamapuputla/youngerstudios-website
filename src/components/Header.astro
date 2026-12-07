@@ -3,11 +3,11 @@
 // Adding a page later = adding one more line here,
 //Instead of copying more HTML. Same idea as packs.json .map()
 
-const links =[
-    { href: "/", label: "Home"},
-    { href: "/packs", label: "Packs"},
-    { href: "/about", label: "About"},
-    { href: "/contact", label: "Contact"}
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/packs", label: "Packs" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 //  The path of the page being built
@@ -15,73 +15,80 @@ const path = Astro.url.pathname;
 
 // Is this link the current section?
 
-function isActive(href: string){
-    return href === "/" ? path === "/" : path.startsWith(href);
+function isActive(href: string) {
+  return href === "/" ? path === "/" : path.startsWith(href);
 }
 
+// astro:assets = Astro's image tools. <Image> resizes + converts to WebP at build time
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png"; //Importing gives Astro the file + its size
 ---
 
 <header class="site-header">
-    <a href="/" class="logo">Youngerstudios</a>
+  <a href="/" class="logo">
+    <Image src={logo} alt="" width={44} densities={[1,2]} />
+    Youngerstudios
+  </a>
 
-    <!-- <nav> = semantic tag for main navigation -->
-    <nav aria-label="Main">
-
-        <!-- A nav is a list of links, so <ul>/<li> -->
-         <ul>
-            {links.map((link) => (
-                <li>
-                    <a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
-                    {link.label}
-                    </a>
-                </li>
-            ))}
-         </ul>
-    </nav>
-
+  <!-- <nav> = semantic tag for main navigation -->
+  <nav aria-label="Main">
+    <!-- A nav is a list of links, so <ul>/<li> -->
+    <ul>
+      {links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 </header>
 
 <style>
-    .site-header{
-        display: flex;                  /* Direct children sit side by side in a row*/
-        justify-content: space-between; /* push the to opposite sides */
-        flex-wrap: wrap;                /* centre them veryical against each other */
-        gap: 0.75rem;
-        padding: 1rem 1.5rem;
-        border-bottom: 1px solid #2a2a30;
-        align-items: center;
-    }
+  .site-header {
+    display: flex; /* Direct children sit side by side in a row*/
+    justify-content: space-between; /* push the to opposite sides */
+    flex-wrap: wrap; /* centre them veryical against each other */
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #2a2a30;
+    align-items: center;
+  }
 
-    .logo{
-        font-family: "Chewy", cursive;
-        font-size: 1.75rem;
-        color: var(--white);
-        text-decoration: none;
-        text-shadow: 3px 3px 0 var(--orange);
-    }
+  .logo {
+    font-family: "Chewy", cursive;
+    font-size: 1.75rem;
+    color: var(--white);
+    text-decoration: none;
+    text-shadow: 3px 3px 0 var(--orange);
+  }
 
-    /* A <ul> is a flex container too: the 3 <li>s go in a row */
-    nav ul {
-        display: flex;
-        gap: 1.25rem;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
+  /* A <ul> is a flex container too: the 3 <li>s go in a row */
+  nav ul {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
 
-    nav a {
-        color: var(--white);
-        text-decoration: none;
-        font-weight: 600;
-        padding-bottom: 0.25rem;
-        border-bottom: 2px solid transparent;
-    }
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    padding-bottom: 0.25rem;
+    border-bottom: 2px solid transparent;
+  }
 
-    nav a:hover {
-        color: var(--orange);
-    }
+  nav a:hover {
+    color: var(--orange);
+  }
 
-    /* ATTRIBUTE SELECTOR: only links that have aria-current="page".
+  /* ATTRIBUTE SELECTOR: only links that have aria-current="page".
      Accessibility and styling from ONE source: screen readers and the
      orange underline can never disagree. */
   nav a[aria-current="page"] {
