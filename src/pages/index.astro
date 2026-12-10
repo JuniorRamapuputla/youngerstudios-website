@@ -2,29 +2,264 @@
 // Bring in the layout component. The name we imported as = BaseLayout
 
 import BaseLayouts from "../layouts/BaseLayouts.astro";
+import PackCard from "../components/PackCard.astro";
+
+// Images
+import { Image } from "astro:assets";
+import packs from "../data/packs.json";
+import logo from "../assets/logo.png";
+import playlist from "../assets/fl-playlist.png";
+import pianoRoll from "../assets/fl-piano-roll.png";
+import mixer from "../assets/fl-mixer.png";
+
+// slice (0,3) = first 3 items
+const latest = packs.slice(0, 3);
+
+//reduce = walk the list carrying a running total
+const totalFiles = packs.reduce((sum, pack) => sum + pack.totalFiles, 0);
+
+const shots = [
+  {
+    src: playlist,
+    alt: "FL Studio playlist showing the arrangement of the Lets Go Brother remake",
+    caption: "The arrangement: how the song builds from intro to drop.",
+  },
+  {
+    src: pianoRoll,
+    alt: "FL Studio piano roll with a synth melody",
+    caption: "Melodies and chords in the piano roll.",
+  },
+  {
+    src: mixer,
+    alt: "FL Studio mixer with a channel for each instrument",
+    caption: "Mixing: every sound gets its own channel.",
+  },
+];
 ---
 
 <BaseLayouts
-	title="Home"
-	description="Free amapiano sample packs, FL Studio projects (FLPs), production tips and tutorials from Youngerstudios."
+  title="Home"
+  description="Free amapiano sample packs, FL Studio projects (FLPs), production tips and tutorials from Youngerstudios."
+  wide
 >
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Home of free amapiano sounds.</h1>
+      <p class="lead">
+      Sample packs, vocal packs and FL Studio projects (FLPs) for producers
+      who want to learn how amapiano hits are built. Everything is free to
+      download.
+      </p>
+      <div class="cta">
+      <a class="btn" href="/packs">
+        Browse packs
+      </a>
+      <a
+        class="btn secondary"
+        href="https://www.youtube.com/@Youngerstudios"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Watch on YouTube
+      </a>
+      </div>
+    </div>
+    <div class="logo-wrap">
+      <Image
+      src={logo}
+      alt="Youngerstudios YNG mascot wearing headphones"
+      width={320}
+      densities={[1, 2]}
+      loading="eager"
+      class="hero-logo"
+      />
+    </div>
+  </section>
 
-	<h1>
-		Youngerstudios - Home of amapiano sounds.
-	</h1>
+  <!------------------------------2.Stats -------------------------- -->
+  <ul class="stats">
+    <li>
+      <strong>{packs.length}</strong> free packs
+    </li>
+    <li>
+      <strong>{totalFiles}</strong> sounds &amp; files
+    </li>
+    <li>
+      <strong>18k+</strong> YouTube subscribers
+    </li>
+    <li>
+      <strong>100%</strong> free
+    </li>
+  </ul>
 
-	<p>
-		Welcome to the home of amapiano sounds.
-		If you're looking for free samples, FL Studio projects (FLPs),
-		production tips and tutorials to <strong>ELEVATE YOUR SOUND</strong>, 
-		you've come to the right place.
-	</p>
+  <!------------------------------3.Latest Packs -------------------------- -->
+  <h2>Latest packs</h2>
+  <ul class="pack-list">
+    {latest.map((pack) => (
+      <PackCard pack={pack} />
+    ))}
+  </ul>
 
-	<p>
-		<a href="/packs">Browse all packs</a>
-	</p>
-	<p>
-		<a href="/about">Read more about Youngerstudios.</a>
-	</p>
+  <p>
+    <a href="/packs">See all packs →</a>
+  </p>
 
+  <!------------------------------4.Studio -------------------------- -->
+  <section class="studio">
+    <h2>Inside the studio</h2>
+    <p>
+      Every remake starts in FL Studio. On YouTube I break down how each song is
+      built, and the FLPs let you open the project and see it for yourself.
+    </p>
+
+    <div class="shots">
+      {shots.map((shot) => (
+        <figure>
+          <Image
+            src={shot.src}
+            alt={shot.alt}
+            widths={[480, 960, 1440]}
+            sizes="(min-width: 900px) 33vw, 100vw"
+          />
+          <figcaption>{shot.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!------------------------------5.Join the community -------------------------- -->
+  <section class="community">
+    <h2>Join the community</h2>
+    <p>Get new packs first, request remakes and share what you made.</p>
+    <div class="cta">
+      <a
+        class="btn secondary"
+        href="https://chat.whatsapp.com/D4de9vUQ9fl3c1p8CgMFJF"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp community
+      </a>
+      <a
+        class="btn secondary"
+        href="https://whatsapp.com/channel/0029VaCyzpJK0IBpcCcQjk2K"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp channel
+      </a>
+    </div>
+  </section>
 </BaseLayouts>
+
+<style>
+  .lead {
+    color: var(--muted);
+    font-size: 1.15rem;
+    max-width: 50ch;
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 1.5rem;
+    list-style: none;
+    padding: 1.5rem 0;
+    border-top: 1px solid #2a2a30;
+    border-bottom: 1px solid #2a2a30;
+    text-align: center;
+  }
+
+  .stats strong {
+    display: block;
+    font-family: "Chewy", cursive;
+    font-size: 2.25rem;
+    color: var(--orange);
+  }
+
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .shots :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid #2a2a30;
+  }
+
+  figcaption {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  .hero {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    justify-items: center; /* phone: everything centred in one column */
+    padding: 2rem 0;
+  }
+
+  /* MOBILE FIRST: the rules above are for phones.
+     This block ADDS rules only when the screen is at least 800px wide. */
+  @media (min-width: 800px) {
+    .hero {
+      grid-template-columns: 1.2fr 1fr; /* text a bit wider than the logo */
+      justify-items: start;
+    }
+  }
+
+  .logo-wrap {
+    position: relative; /* the rays position themselves against this box */
+    isolation: isolate; /* own layer, so z-index: -1 stays INSIDE this box */
+    display: grid;
+    place-items: center; /* centre the logo both ways */
+    width: min(340px, 80vw); /* 340px, but never wider than 80% of the screen */
+    aspect-ratio: 1; /* a perfect square */
+  }
+
+  .hero-logo {
+    width: 85%;
+    height: auto;
+  }
+
+  .logo-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -20%; /* the rays reach a bit past the logo */
+    border-radius: 50%;
+    /* conic = colours around a centre point, like a pie chart.
+       10° orange, 10° see-through, repeated all the way round = 18 rays */
+    background: repeating-conic-gradient(
+      rgb(238 136 22 / 0.35) 0deg 10deg,
+      transparent 10deg 20deg
+    );
+    /* mask = which parts are visible: solid in the middle, fading out at the edge */
+    mask-image: radial-gradient(circle, black 30%, transparent 70%);
+    animation: spin 40s linear infinite;
+    z-index: -1; /* behind the logo */
+  }
+
+  /* keyframes = the animation's steps: from rotate(0) to a full turn */
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

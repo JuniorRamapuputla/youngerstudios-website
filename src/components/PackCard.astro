@@ -1,0 +1,86 @@
+---
+import packs from "../data/packs.json";
+type Pack = (typeof packs)[number];
+interface Props {
+  pack: Pack;
+}
+const { pack } = Astro.props;
+---
+
+<!-- We move our wholw <li class="pack-card" here -->
+<li
+  class="pack-card"
+  data-type={pack.type}
+  data-search={`${pack.title} ${pack.artist}`.toLowerCase()}
+>
+  <p class="type">{pack.type === "FLP" ? "FL Studio Project" : pack.type}</p>
+
+  <h2 class="pack-card-h2">
+    <a class="pack-card-a" href={`/packs/${pack.slug}`}>
+      {pack.title}
+    </a>
+  </h2>
+
+  <p class="meta">
+    {pack.artist} · {pack.bpm} BPM · {pack.totalFiles} files
+  </p>
+</li>
+
+<style>
+  .pack-card {
+    background: #1c1c20; /*slightly lighter than page*/
+    border: 1px solid #2a2a30;
+    border-radius: 12px;
+    padding: 1.25rem;
+    position: relative;
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .pack-card:hover {
+    transform: translateY(-4px); /*move up 4px without moving the other cards */
+    border-color: var(--orange);
+  }
+
+  .pack-card-h2 {
+    margin: 0.25rem 0;
+    font-size: 1.5rem;
+  }
+
+  .pack-card-a {
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .pack-card:hover .pack-card-a {
+    color: var(--orange);
+  }
+
+  .pack-card-a::after {
+    /* strectj the title link invisibly over the whole card (can click anywhere)*/
+    content: ""; /* a psedo-element only exists if it has contenta*/
+    position: absolute;
+    inset: 0; /* top/right/bottom/left:0 -> cover the card*/
+  }
+
+  .pack-card-a:focus-within {
+    border: 1px solid #2a2a30;
+    border-color: var(--orange);
+  }
+
+  .type {
+    color: var(--green);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+</style>
