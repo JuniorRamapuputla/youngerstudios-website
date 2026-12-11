@@ -2,6 +2,7 @@
 // Two folders deep now, so "../../" to get back to root(src)
 
 import Baselayouts from "../../layouts/BaseLayouts.astro";
+import { getVideoId, thumbnail } from "../../lib/youtube";
 
 //importing a .json file gives you its own contents as normal JS arraay. 
 // No parsing is needed.
@@ -39,15 +40,14 @@ const released = new Date(pack.released).toLocaleDateString("en-ZA", {
     year: "numeric",
 });
 
-//The youtube link: "https://youtu.be/fn15zQClh1I", split at "/" take the last piece
-// If there's no youtube link, use an empty string, empty = false in JS
-const videoId = pack.youtube ? pack.youtube.split("/").pop() : "";
+const id = getVideoId(pack.youtube);
 ---
 
 <!-- Props can be expressions too: {...} builds the title from the pack's data -->
 <Baselayouts
 title={`${pack.title} by ${pack.artist}`}
 description={`Free ${pack.type.toLowerCase()} inspired by ${pack.artist}: ${pack.totalFiles} files, ${pack.bpm} BPM. Download from Youngerstudios`}
+image={id ? thumbnail(id, "maxresdefault") : undefined}
 >
 
 <a href="/packs" class="back">← All packs</a>
@@ -62,10 +62,10 @@ description={`Free ${pack.type.toLowerCase()} inspired by ${pack.artist}: ${pack
     youtube-noocookie.com = Youtube's privacy mode: no tracking cookies untill visitor plays
     loading ="lazy" = only load the video when it scrolls into view (faster page)
     title = read out by screen readers, iframe also needs one -->
-{videoId && (
+{id && (
     <div class="video">
         <iframe
-            src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+            src={`https://www.youtube-nocookie.com/embed/${id}`}
             title={`${pack.title} breakdown video`}
             loading="lazy"
             allowfullscreen

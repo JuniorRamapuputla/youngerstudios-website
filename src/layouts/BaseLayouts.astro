@@ -18,12 +18,14 @@ interface Props{
     title: string;
     description: string;
     wide? : boolean;    // This is an option prop
+    image?: string;
 }
 
 // Astro.pops holds whatever the page passed in.
 // {title, description, wide} = "destructuring": pull these two values out into
 // thier own variable. Same as: const title = Astro.props.title; etc.
-const {title, description, wide} = Astro.props
+const {title, description, wide, image} = Astro.props
+const ogImage = image ?? new URL("/og-image.jpg", Astro.site).href
 ---
 <!doctype html>
 <html lang="en">
@@ -54,7 +56,7 @@ const {title, description, wide} = Astro.props
 <meta property="og:description" content={description} />
 <meta property="og:type" content="website" />
 <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
-<meta property="og:image" content={new URL("/og-image.jpg", Astro.site).href} />
+<meta property="og:image" content={ogImage} />
 <meta name="twitter:card" content="summary_large_image" />
     
     </head>

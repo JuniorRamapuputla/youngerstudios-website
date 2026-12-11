@@ -5,5 +5,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   vite: { build: { assetsInlineLimit: 0 } }, 
   site: "https://youngerstudios.youngerstudios.workers.dev",  // change to .com later // never inline → CSP stays strict
+  image: {domains:["i.ytimg.com"]}
 });
 

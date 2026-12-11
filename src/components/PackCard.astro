@@ -1,10 +1,14 @@
 ---
+import { Image } from "astro:assets";
 import packs from "../data/packs.json";
+import fallback from "../assets/fallback-thumb.png";
+import { getVideoId, thumbnail } from "../lib/youtube";
 type Pack = (typeof packs)[number];
 interface Props {
   pack: Pack;
 }
 const { pack } = Astro.props;
+const id = getVideoId(pack.youtube);
 ---
 
 <!-- We move our wholw <li class="pack-card" here -->
@@ -13,6 +17,14 @@ const { pack } = Astro.props;
   data-type={pack.type}
   data-search={`${pack.title} ${pack.artist}`.toLowerCase()}
 >
+  <div class="thumb">
+    {id ? (
+      <Image src={thumbnail(id)} alt="" width={480} height={360} format="webp" />
+    ) : (
+      <Image src={fallback} alt="" width={480} format="webp" />
+    )}
+  </div>
+
   <p class="type">{pack.type === "FLP" ? "FL Studio Project" : pack.type}</p>
 
   <h2 class="pack-card-h2">
@@ -31,11 +43,29 @@ const { pack } = Astro.props;
     background: #1c1c20; /*slightly lighter than page*/
     border: 1px solid #2a2a30;
     border-radius: 12px;
+    overflow: hidden;
     padding: 1.25rem;
     position: relative;
     transition:
       transform 0.2s ease,
       border-color 0.2s ease;
+  }
+
+  .thumb {
+    margin: -1.25rem -1.25rem 1rem;
+    aspect-ratio: 16 / 9;
+  }
+
+  .thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .pack-card:hover .thumb :global(img) {
+    transform: scale(1.05);
   }
 
   .pack-card:hover {

@@ -24,15 +24,14 @@
 
   # CSP (Content Security Policy) = an ALLOW-LIST of where the page may load things from.
   # Anything not on the list is blocked, which stops most injected-script (XSS) attacks.
-  # "Report-Only" = don't block yet, just REPORT violations in the browser console.
-  # We test first so we don't accidentally break YouTube or the font.
+  # This enforced policy limits external resources to the fonts and video embeds we use.
   #   default-src 'self'                    = by default, only our own site
   #   style-src  ... fonts.googleapis.com   = our CSS + Google's font CSS
   #              'unsafe-inline'            = Astro sometimes puts small CSS straight in the page
   #   font-src   fonts.gstatic.com          = the actual Chewy font file
-  #   img-src    'self' data: i.ytimg.com   = our images + YouTube thumbnails
+  #   img-src    'self' data:              = images served by our own site
   #   frame-src  youtube-nocookie.com       = the ONLY site allowed in our iframes
   #   object-src 'none'                     = no old Flash/plugins, ever
   #   base-uri 'self'                       = attackers can't change where relative links point
   #   frame-ancestors 'none'                = the modern version of X-Frame-Options
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
