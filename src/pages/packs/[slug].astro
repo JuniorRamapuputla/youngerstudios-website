@@ -2,7 +2,9 @@
 // Two folders deep now, so "../../" to get back to root(src)
 
 import Baselayouts from "../../layouts/BaseLayouts.astro";
+import { Image } from "astro:assets";
 import { getVideoId, thumbnail } from "../../lib/youtube";
+import { getCover } from "../../lib/covers";
 
 //importing a .json file gives you its own contents as normal JS arraay.
 // No parsing is needed.
@@ -54,14 +56,10 @@ const cover = getCover(pack.slug);
   <a href="/packs" class="back">
     ← All packs
   </a>
-
+  
   <p class="type">{pack.type === "FLP" ? "FL STUDIO PROJECT" : pack.type}</p>
   <h1>{pack.title}</h1>
-  <p class="meta">
-    {pack.artist} · {pack.bpm} BPM · {released}
-  </p>
-
-  {cover && (
+    {cover && (
     <Image
       src={cover}
       alt={`${pack.title} cover`}
@@ -70,6 +68,11 @@ const cover = getCover(pack.slug);
       class="cover"
     />
   )}
+  <p class="meta">
+    {pack.artist} · {pack.bpm} BPM · {released}
+  </p>
+
+
 
   <!--CONDITIONAL: only show the video if there's an ID 
     () lets html span over mutliple lines-->
@@ -90,6 +93,7 @@ const cover = getCover(pack.slug);
   )}
 
   <h2>What's inside</h2>
+  
   <ul>
     <!-- LOOP: for each item in contents, output one <li> -->
     {pack.contents.map((item) => (
