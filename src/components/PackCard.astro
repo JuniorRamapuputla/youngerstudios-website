@@ -9,6 +9,9 @@ interface Props {
 }
 const { pack } = Astro.props;
 const id = getVideoId(pack.youtube);
+
+import { getCover } from "../lib/covers";
+const cover = getCover(pack.slug);
 ---
 
 <!-- We move our wholw <li class="pack-card" here -->
@@ -17,11 +20,14 @@ const id = getVideoId(pack.youtube);
   data-type={pack.type}
   data-search={`${pack.title} ${pack.artist}`.toLowerCase()}
 >
-  <div class="thumb">
-    {id ? (
-      <Image src={thumbnail(id)} alt="" width={480} height={360} format="webp" />
+  <!-- extra class only for covers, so they can be styled differently -->
+  <div class={cover ? "thumb is-cover" : "thumb"}>
+    {cover ? (
+      <Image src={cover} alt="" width={480} />
+    ) : id ? (
+      <Image src={thumbnail(id)} alt="" width={480} height={360} />
     ) : (
-      <Image src={fallback} alt="" width={480} format="webp" />
+      <Image src={fallback} alt="" width={480} />
     )}
   </div>
 
@@ -112,5 +118,16 @@ const id = getVideoId(pack.youtube);
     color: var(--muted);
     font-size: 0.9rem;
     margin: 0;
+  }
+
+  /* soft orange glow behind the box (transparent PNG = the card shows through) */
+  .thumb.is-cover {
+    background: radial-gradient(circle, rgb(238 136 22 / 0.3), transparent 70%);
+  }
+
+  /* contain = show the WHOLE box, no cropping; padding = breathing room */
+  .thumb.is-cover :global(img) {
+    object-fit: contain;
+    padding: 0.75rem 0;
   }
 </style>
