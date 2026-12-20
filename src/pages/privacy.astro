@@ -8,7 +8,7 @@ import BaseLayouts from "../layouts/BaseLayouts.astro";
 >
   <h1>Privacy Policy</h1>
   <p class="updated">
-    Last updated:<time datetime="2026-12-06"> 6 December 2026</time>
+    Last updated:<time datetime="2026-12-20"> 20 December 2026</time>
   </p>
 
   <p>
@@ -22,8 +22,11 @@ import BaseLayouts from "../layouts/BaseLayouts.astro";
     <p>
       Youngerstudios is run by Junior Ramapuputla from South Africa. For any
       privacy question, email
-      <a href="mailto:jxnr21@gmail.com?subject=Youngerstudios%20enquiry"> jxnr21@gmail.com
-      </a>.
+      <a href="mailto:jxnr21@gmail.com?subject=Youngerstudios%20enquiry">
+        {" "}
+        jxnr21@gmail.com
+      </a>
+      .
     </p>
   </address>
 
@@ -58,6 +61,13 @@ import BaseLayouts from "../layouts/BaseLayouts.astro";
       <strong>Google Drive</strong>: pack downloads are hosted on Google Drive.
       When you download, Google's privacy policy applies.
     </li>
+
+    <li>
+      <strong>Pack counters</strong>: when you open or download a pack, its view
+      or download total goes up by one. Only the totals are stored, nothing
+      about you. Your browser remembers for the current tab that you've viewed a
+      pack, so a refresh isn't counted twice. That stays on your device.
+    </li>
   </ul>
 
   <h2>Your rights</h2>
@@ -76,12 +86,12 @@ import BaseLayouts from "../layouts/BaseLayouts.astro";
 </BaseLayouts>
 
 <style>
-    .updated{
-        color: var(--muted);
-        font-size: 0.9rem;
-    }
+  .updated {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
 
-    li{
-        margin-bottom: 0.5rem;
-    }
+  li {
+    margin-bottom: 0.5rem;
+  }
 </style>

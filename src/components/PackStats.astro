@@ -1,0 +1,53 @@
+---
+interface Props { slug: string; }
+const { slug } = Astro.props;
+---
+<!-- hidden until the numbers arrive; if the API fails, nothing shows -->
+<p class="pack-stats" data-slug={slug} hidden></p>
+
+<script>
+  type Stats = { views: number; downloads: number };
+
+  const box = document.querySelector<HTMLElement>(".pack-stats");
+
+  // 1 → "1 view", 1234 → "1 234 views" (South African number format)
+  function label(n: number, word: string): string {
+    return `${n.toLocaleString("en-ZA")} ${word}${n === 1 ? "" : "s"}`;
+  }
+
+  async function loadStats() {
+    const slug = box?.dataset.slug;
+    if (!box || !slug) return;
+
+    // sessionStorage = remembered while this tab is open → refreshes don't count twice
+    const key = `viewed:${slug}`;
+    let counted = false;
+    try { counted = sessionStorage.getItem(key) === "1"; } catch { /* storage blocked */ }
+
+    try {
+      // first visit this session → POST (counts a view), otherwise GET (read only)
+      const res = await fetch(`/api/stats/${slug}`, { method: counted ? "GET" : "POST" });
+      if (!res.ok) return;
+      const stats: Stats = await res.json();
+
+      if (!counted) {
+        try { sessionStorage.setItem(key, "1"); } catch { /* storage blocked */ }
+      }
+
+      box.textContent = `${label(stats.views, "view")} · ${label(stats.downloads, "download")}`;
+      box.hidden = false;
+    } catch {
+      // the counter is a nice-to-have: on any error, show nothing
+    }
+  }
+
+  loadStats();
+</script>
+
+<style>
+  .pack-stats {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0.5rem 0 0;
+  }
+</style>

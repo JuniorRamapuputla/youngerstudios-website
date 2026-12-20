@@ -1,21 +1,18 @@
 {
-  // Your project's name on Cloudflare (becomes youngerstudios.<you>.workers.dev)
   "name": "youngerstudios",
-
-  // Locks which version of Cloudflare's runtime behaviour you get,
-  // so a future Cloudflare update can't suddenly change how your site works.
+  "main": "worker/index.ts",                     // the Worker's code
   "compatibility_date": "2026-12-06",
-
-  // Serve the files Astro builds into dist/ as a static website.
-  // No "main" field = no server code, just files.
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS"                          // lets the Worker hand requests to the static site
   },
-
-  // Keep the free *.workers.dev address on (switch to false once the real domain works,
-  // so the site only lives at one address – better for Google)
+  "d1_databases": [
+    {
+      "binding": "DB",                           // available in the Worker as env.DB
+      "database_name": "youngerstudios",
+      "database_id": "9e7fc5b7-0898-4f39-a08d-615976a1beac"
+    }
+  ],
   "workers_dev": true,
-
-  // Give non-main branches their own test URL
   "preview_urls": false
 }

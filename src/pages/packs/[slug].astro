@@ -45,6 +45,9 @@ const released = new Date(pack.released).toLocaleDateString("en-ZA", {
 const id = getVideoId(pack.youtube);
 
 const cover = getCover(pack.slug);
+
+// frontmatter
+import PackStats from "../../components/PackStats.astro";
 ---
 
 <!-- Props can be expressions too: {...} builds the title from the pack's data -->
@@ -56,10 +59,10 @@ const cover = getCover(pack.slug);
   <a href="/packs" class="back">
     ← All packs
   </a>
-  
+
   <p class="type">{pack.type === "FLP" ? "FL STUDIO PROJECT" : pack.type}</p>
   <h1>{pack.title}</h1>
-    {cover && (
+  {cover && (
     <Image
       src={cover}
       alt={`${pack.title} cover`}
@@ -71,8 +74,6 @@ const cover = getCover(pack.slug);
   <p class="meta">
     {pack.artist} · {pack.bpm} BPM · {released}
   </p>
-
-
 
   <!--CONDITIONAL: only show the video if there's an ID 
     () lets html span over mutliple lines-->
@@ -93,7 +94,7 @@ const cover = getCover(pack.slug);
   )}
 
   <h2>What's inside</h2>
-  
+
   <ul>
     <!-- LOOP: for each item in contents, output one <li> -->
     {pack.contents.map((item) => (
@@ -112,16 +113,18 @@ const cover = getCover(pack.slug);
   <!-- IF/ELSE: a real button on when the drive link is avaible, otherwise a place holder -->
   {pack.drive ? (
     <a
-      href={pack.drive}
+      href={`/download/${pack.slug}`}
       class="download"
       target="_blank"
-      rel="noopener noreferrer"
+      rel="nofollow noopener noreferrer"
     >
       Free download
     </a>
   ) : (
     <p class="soon"> Download link coming soon</p>
   )}
+
+  <PackStats slug={pack.slug} />
 
   <!-- Remakes get a credit note (no ads on these pages) -->
   {!pack.original && (
